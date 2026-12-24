@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Merry Christmas ❤️</title>
+
+  <!-- Aperçu affiché par WhatsApp sous le lien -->
+  <meta property="og:title" content="Merry Christmas ❤️">
+  <meta property="og:description" content="I have a little surprise for you...">
+  <meta property="og:type" content="website">
+  <meta name="description" content="I have a little surprise for you...">
+
+  <!-- Demande aux moteurs de recherche de ne pas référencer la page -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2a0610">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Décor : forêt, neige, cœurs et étoiles -->
+  <canvas id="forest" class="layer" aria-hidden="true"></canvas>
+  <canvas id="snow" class="layer" aria-hidden="true"></canvas>
+  <canvas id="fx" class="layer" aria-hidden="true"></canvas>
+
+  <!-- 1. Écran d'accueil (les textes se modifient dans script.js) -->
+  <main id="home" class="home">
+    <h1 class="home-title"><span id="title">Merry Christmas</span> <span class="beat">❤️</span></h1>
+    <p id="subtitle" class="home-subtitle">I have a little surprise for you...</p>
+    <button id="openBtn" class="open-btn" type="button"><span id="openLabel">Open your gift 🎁</span></button>
+  </main>
+
+  <!-- 2. Boîte cadeau -->
+  <div id="gift" class="gift" aria-hidden="true">
+    <div class="gift-inner">
+      <div class="gift-beam"></div>
+      <div class="gift-body"></div>
+      <div class="gift-lid">
+        <svg class="gift-bow" viewBox="0 0 160 80">
+          <defs>
+            <linearGradient id="bowGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbe7ae"/>
+              <stop offset=".5" stop-color="#dcae52"/>
+              <stop offset="1" stop-color="#9c6d20"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#bowGold)" stroke="#8a5f1b" stroke-width="1">
+            <path d="M78 62 C60 58 14 72 8 44 C3 16 50 6 78 60Z"/>
+            <path d="M82 62 C100 58 146 72 152 44 C157 16 110 6 82 60Z"/>
+          </g>
+          <g fill="#7d5417" opacity=".55">
+            <path d="M74 60 C58 52 30 58 26 44 C24 30 52 28 74 60Z"/>
+            <path d="M86 60 C102 52 130 58 134 44 C136 30 108 28 86 60Z"/>
+          </g>
+          <rect x="68" y="46" width="24" height="26" rx="8" fill="url(#bowGold)" stroke="#8a5f1b"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Rose et message -->
+  <section id="reveal" class="reveal" aria-label="Your surprise">
+    <div class="reveal-inner">
+      <div id="rose" class="rose">
+        <div class="rose-rays"></div>
+        <div class="rose-glow"></div>
+        <svg id="roseSvg" viewBox="0 0 300 420" role="img" aria-label="A red rose"></svg>
+      </div>
+      <div id="letter" class="letter" tabindex="-1">
+        <div id="message" aria-hidden="true"></div>
+        <p id="signature" class="signature" aria-hidden="true"></p>
+        <div id="messageForReaders" class="sr-only"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bouton du son -->
+  <button id="soundBtn" class="sound-btn" type="button" aria-pressed="false" aria-label="Music">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+      <path class="sound-slash" d="M3 3l18 18"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
